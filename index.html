@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang ="tl">
+<head>
+    <meta charset="UTF-8">
+    <title>Happy Birthday sis!</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #cb6a6d, #c16147);
+            font-family: 'Arial', sans-serif;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .card {
+            background: rgb(212, 207, 207);
+            width: 70%;
+            margin: 80px auto;
+            padding: 30px;
+            border-radius: 25px;
+            box-shadow: 0 15px 30px rgba(18, 15, 15, 0.3);
+            animation: fadeIn 2s ease;
+        }
+
+        h1 {
+            color: #a41630;
+            font-size: 50px;
+        }
+
+        p {
+            font-size: 22px;
+            color: #100d0d;
+            line-height: 1.6;
+        }
+
+        img {
+            width: 220px;
+            border-radius: 50%;
+            margin: 20px 0;
+            border: 5px solid #ac2b43;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Floating hearts */
+        .heart {
+            position: fixed;
+            bottom: -20px;
+            color: rgb(182, 12, 12);
+            font-size: 25px;
+            animation: floatUp 6s linear infinite;
+        }
+
+        @keyframes floatUp {
+            from {
+                transform: translateY(0);
+                opacity: 1;
+            }
+            to {
+                transform: translateY(-100vh);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+   
+    <audio autoplay loop>
+        <source src="birthday.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="card">
+        <h1>🎂 Happy Birthday sis! 🎂</h1>
+
+        <!-- Picture -->
+        <img src="image.jpg" alt="Ate Picture">
+
+        <p>
+            happy birthday sis<br><br>
+            i wish we have for you na maging successful ka sa course na kinuha mo kasi same lang tayo na no choice sa course HAHAHAHA<br>
+            <br><br>
+            GOODLUCK TO US! 🥰
+        </p>
+
+        <p>
+            🎉 Enjoy your special day! 🎉 <br>
+            — From your loving kapatid CORNI HAHAHAHA
+        </p>
+    </div>
+
+   
+    <script>
+        function createHeart() {
+            const heart = document.createElement("div");
+            heart.className = "heart";
+            heart.innerHTML = "❤️";
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 6000);
+        }
+
+        setInterval(createHeart, 400);
+    </script>
+
+</body>
+</html>
